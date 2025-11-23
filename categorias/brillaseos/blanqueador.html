@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Clorox de Brillaseos Fresh: Blanqueador y desinfección total para tu hogar.">
+    <title>Clorox | Brillaseos Fresh</title>
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/2909/2909763.png">
+    <script src="https://kit.fontawesome.com/a2d9d5f7a4.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: #fafafa; color: #333; overflow-x: hidden; }
+        
+        .navbar { background: linear-gradient(135deg, #1B5E20, #2E7D32); color: white; padding: 1rem 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+        .navbar .container { width: 90%; max-width: 1400px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+        nav ul { display: flex; gap: 2rem; list-style: none; align-items: center; }
+        nav a { color: #fff; font-weight: 500; transition: .3s; text-decoration: none; position: relative; }
+        nav a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: #FFC107; transition: .3s; }
+        nav a:hover::after { width: 100%; }
+        
+        .back-btn { background: rgba(255,255,255,0.15); color: white; padding: 0.7rem 1.2rem; border-radius: 25px; text-decoration: none; font-weight: 600; transition: .3s; border: 2px solid rgba(255,255,255,0.3); display: flex; align-items: center; gap: 0.5rem; }
+        .back-btn:hover { background: rgba(255,193,7,0.2); border-color: #FFC107; transform: translateX(-3px); }
+        
+        .cart-icon { position: relative; cursor: pointer; font-size: 1.5rem; transition: .3s; background: rgba(255,255,255,0.15); padding: 0.8rem 1.2rem; border-radius: 30px; display: flex; align-items: center; gap: 0.5rem; border: 2px solid rgba(255,255,255,0.3); }
+        .cart-icon:hover { transform: scale(1.05); background: rgba(255,193,7,0.2); border-color: #FFC107; }
+        .cart-text { font-size: 0.95rem; font-weight: 600; }
+        .cart-badge { position: absolute; top: -5px; right: -5px; background: linear-gradient(135deg, #FF5722, #FF6F00); color: white; border-radius: 50%; min-width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold; padding: 0 6px; border: 2px solid #1B5E20; box-shadow: 0 2px 8px rgba(255,87,34,0.5); }
+        
+        .hero { background: linear-gradient(135deg, rgba(27,94,32,0.95), rgba(102,187,106,0.95)), url('https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=1200') center/cover; padding: 6rem 2rem; text-align: center; color: white; }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 1.5rem; font-weight: 800; text-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        .hero p { max-width: 700px; font-size: 1.3rem; line-height: 1.6; margin: 0 auto; }
+        
+        .productos-section { padding: 5rem 1rem; max-width: 1400px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-title { font-size: 2.8rem; font-weight: 800; color: #1B5E20; margin-bottom: 1rem; }
+        .section-subtitle { font-size: 1.1rem; color: #666; max-width: 600px; margin: 0 auto; }
+        
+        .productos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 3rem; max-width: 1200px; margin: 0 auto; }
+        
+        .producto-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08); transition: .4s ease; }
+        .producto-card:hover { transform: translateY(-12px); box-shadow: 0 15px 40px rgba(0,0,0,0.15); }
+        
+        .producto-imagen { position: relative; height: 280px; overflow: hidden; background: #f5f5f5; }
+        .producto-imagen img { width: 100%; height: 100%; object-fit: cover; transition: .5s; }
+        .producto-card:hover .producto-imagen img { transform: scale(1.1); }
+        
+        .producto-badge { position: absolute; top: 15px; left: 15px; background: #FFC107; color: #1B5E20; padding: 0.5rem 1.2rem; border-radius: 20px; font-size: 0.9rem; font-weight: 700; z-index: 2; }
+        
+        .producto-info { padding: 2rem; }
+        .producto-info h3 { font-size: 1.5rem; color: #1B5E20; margin-bottom: 1rem; font-weight: 700; }
+        .producto-info p { color: #666; font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.5rem; }
+        
+        .producto-features { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+        .feature-tag { background: #E8F5E9; color: #2E7D32; padding: 0.4rem 1rem; border-radius: 15px; font-size: 0.85rem; font-weight: 500; }
+        
+        .producto-precio { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.5rem; }
+        .precio { font-size: 2rem; color: #1B5E20; font-weight: 800; }
+        .precio-anterior { font-size: 1.1rem; color: #999; text-decoration: line-through; }
+        
+        .producto-controles { display: flex; flex-direction: column; gap: 1rem; }
+        
+        .presentacion-selector label { font-size: 0.9rem; font-weight: 600; color: #1B5E20; display: block; margin-bottom: 0.5rem; }
+        .presentacion-select { width: 100%; padding: 0.9rem; border: 2px solid #E8F5E9; border-radius: 12px; font-size: 1rem; font-weight: 600; color: #1B5E20; background: white; cursor: pointer; transition: .3s; }
+        .presentacion-select:hover { border-color: #1B5E20; }
+        .presentacion-select:focus { outline: none; border-color: #2E7D32; box-shadow: 0 0 0 3px rgba(46,125,50,0.1); }
+        
+        .cantidad-control { display: flex; align-items: center; justify-content: center; gap: 1.5rem; background: #f5f5f5; padding: 1rem; border-radius: 15px; }
+        .cantidad-btn { background: #1B5E20; color: white; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-weight: bold; font-size: 1.3rem; transition: .3s; display: flex; align-items: center; justify-content: center; }
+        .cantidad-btn:hover { background: #2E7D32; transform: scale(1.1); }
+        .cantidad-display { font-weight: 700; font-size: 1.3rem; min-width: 50px; text-align: center; color: #1B5E20; }
+        
+        .btn-agregar { background: linear-gradient(135deg, #FFC107, #FFD54F); color: #1B5E20; padding: 1.2rem 1.5rem; border-radius: 30px; border: none; font-weight: 700; font-size: 1.05rem; cursor: pointer; transition: .3s; display: flex; align-items: center; justify-content: center; gap: 0.7rem; width: 100%; }
+        .btn-agregar:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255,193,7,0.4); }
+        .btn-agregar:active { transform: scale(0.98); }
+        
+        .cart-modal { position: fixed; top: 0; right: -100%; width: 100%; max-width: 500px; height: 100vh; background: white; box-shadow: -5px 0 30px rgba(0,0,0,0.2); z-index: 2000; transition: .4s; display: flex; flex-direction: column; }
+        .cart-modal.active { right: 0; }
+        
+        .cart-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(0,0,0,0.5); z-index: 1999; opacity: 0; pointer-events: none; transition: .3s; }
+        .cart-overlay.active { opacity: 1; pointer-events: all; }
+        
+        .cart-header { background: linear-gradient(135deg, #1B5E20, #2E7D32); color: white; padding: 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+        .cart-header h2 { font-size: 1.5rem; display: flex; align-items: center; gap: 0.5rem; }
+        .cart-header-info { font-size: 0.85rem; opacity: 0.9; margin-top: 0.3rem; }
+        .close-cart { background: rgba(255,255,255,0.2); border: none; color: white; width: 40px; height: 40px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; transition: .3s; }
+        .close-cart:hover { background: rgba(255,255,255,0.3); transform: rotate(90deg); }
+        
+        .cart-body { padding: 1.5rem; overflow-y: auto; flex: 1; }
+        .cart-empty { text-align: center; padding: 4rem 1rem; color: #999; }
+        .cart-empty i { font-size: 5rem; margin-bottom: 1.5rem; opacity: 0.3; color: #1B5E20; }
+        
+        .cart-item { display: flex; gap: 1rem; padding: 1.2rem; background: #f9f9f9; border-radius: 15px; margin-bottom: 1rem; position: relative; }
+        .cart-item-img { width: 90px; height: 90px; border-radius: 12px; object-fit: cover; }
+        .cart-item-info { flex: 1; }
+        .cart-item-info h4 { font-size: 1rem; color: #1B5E20; margin-bottom: 0.5rem; padding-right: 30px; }
+        .cart-item-precio { font-size: 0.9rem; color: #666; }
+        .cart-item-subtotal { font-size: 1.1rem; color: #1B5E20; font-weight: 700; margin-top: 0.5rem; }
+        
+        .cart-item-controls { display: flex; align-items: center; gap: 0.8rem; margin-top: 0.8rem; background: white; padding: 0.5rem; border-radius: 10px; width: fit-content; }
+        .qty-btn { background: #1B5E20; color: white; border: none; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: .3s; }
+        .qty-btn:hover { background: #2E7D32; }
+        .qty-display { font-weight: 700; min-width: 30px; text-align: center; }
+        
+        .remove-item { position: absolute; top: 12px; right: 12px; background: #FF5722; color: white; border: none; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; transition: .3s; }
+        .remove-item:hover { background: #D32F2F; transform: rotate(90deg); }
+        
+        .cart-summary { background: white; padding: 1.5rem; border-top: 3px solid #E8F5E9; box-shadow: 0 -5px 20px rgba(0,0,0,0.08); }
+        .cart-summary-row { display: flex; justify-content: space-between; padding: 0.5rem 0; font-size: 0.95rem; color: #666; }
+        .cart-summary-row.total { font-size: 1.6rem; font-weight: 800; color: #1B5E20; border-top: 2px solid #E8F5E9; padding-top: 1rem; margin-top: 0.5rem; }
+        
+        .btn-clear-cart { width: 100%; background: #f5f5f5; color: #666; padding: 0.9rem; border: 2px dashed #ddd; border-radius: 12px; font-weight: 600; cursor: pointer; transition: .3s; margin-bottom: 1rem; }
+        .btn-clear-cart:hover { background: #ffebee; color: #D32F2F; border-color: #D32F2F; }
+        
+        .btn-checkout { width: 100%; background: linear-gradient(135deg, #25D366, #128C7E); color: white; padding: 1.3rem; border: none; border-radius: 15px; font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: .3s; display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+        .btn-checkout:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(37,211,102,0.4); }
+        
+        .footer { background: linear-gradient(135deg, #1B5E20, #2E7D32); color: white; padding: 3rem 1rem 1.5rem; margin-top: 5rem; }
+        .footer-content { max-width: 1200px; margin: 0 auto 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+        .footer-section h3 { margin-bottom: 1rem; font-size: 1.2rem; }
+        .footer-section p, .footer-section a { color: rgba(255,255,255,0.8); line-height: 1.8; text-decoration: none; display: block; }
+        .footer-section a:hover { color: #FFC107; }
+        .footer-bottom { text-align: center; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); opacity: 0.8; }
+        
+        .whatsapp-float { position: fixed; bottom: 25px; right: 25px; background: linear-gradient(135deg, #25D366, #128C7E); color: white; width: 65px; height: 65px; border-radius: 50%; font-size: 2rem; display: flex; justify-content: center; align-items: center; text-decoration: none; transition: .3s; box-shadow: 0 6px 20px rgba(37,211,102,0.4); z-index: 1000; }
+        .whatsapp-float:hover { transform: scale(1.15); }
+        
+        .toast { position: fixed; bottom: 100px; right: 25px; background: #2E7D32; color: white; padding: 1rem 1.5rem; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.3); z-index: 3000; opacity: 0; transform: translateX(400px); transition: .4s; }
+        .toast.show { opacity: 1; transform: translateX(0); }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; }
+            .section-title { font-size: 2rem; }
+            .productos-grid { grid-template-columns: 1fr; gap: 2rem; }
+            nav ul { gap: 1rem; }
+            .cart-text { display: none; }
+            .back-text { display: none; }
+            .cart-modal { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <div class="logo">🌿 Brillaseos Fresh</div>
+            <nav>
+                <ul>
+                    <li><a href="/html/brillaseos-fresh.html" class="back-btn">
+                        <i class="fas fa-arrow-left"></i>
+                        <span class="back-text">Volver</span>
+                    </a></li>
+                    <li><a href="/html/index.html">Inicio</a></li>
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                    <li class="cart-icon" id="openCart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-text">Mi Carrito</span>
+                        <span class="cart-badge" id="cartCount">0</span>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="inicio">
+        <h1>Clorox - Blanqueador y Desinfección</h1>
+        <p>Productos de clorox para eliminar manchas, bacterias y virus. Desinfección total para tu hogar.</p>
+    </section>
+
+    <section class="productos-section" id="productos">
+        <div class="section-header">
+            <h2 class="section-title">Nuestros Productos de Clorox</h2>
+            <p class="section-subtitle">Blanqueadores y desinfectantes de máxima calidad para el cuidado de tu hogar</p>
+        </div>
+
+        <div class="productos-grid">
+            <div class="producto-card">
+                <div class="producto-imagen">
+                    <span class="producto-badge">⚪ Original</span>
+                    <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=600" alt="Clorox Original">
+                </div>
+                <div class="producto-info">
+                    <h3>Clorox Original</h3>
+                    <p>Desinfección efectiva y potente para ropa y superficies. Elimina el 99.9% de bacterias y virus.</p>
+                    <div class="producto-features">
+                        <span class="feature-tag">🦠 Elimina bacterias</span>
+                        <span class="feature-tag">⚪ Blanqueador</span>
+                        <span class="feature-tag">🧼 Multiusos</span>
+                    </div>
+                    <div class="producto-precio">
+                        <span class="precio" id="precio-original">$9.500</span>
+                        <span class="precio-anterior" id="precio-anterior-original">$12.000</span>
+                    </div>
+                    <div class="producto-controles">
+                        <div class="presentacion-selector">
+                            <label>Selecciona la presentación:</label>
+                            <select class="presentacion-select" onchange="actualizarPrecio(this, 'original')">
+                                <option value="4500|5800">1 Litro - $4.500</option>
+                                <option value="7000|9000">2 Litros - $7.000</option>
+                                <option value="9500|12000" selected>3 Litros - $9.500 ⭐</option>
+                                <option value="17500|22000">5 Litros - $17.500</option>
+                                <option value="32000|40000">10 Litros - $32.000 🏢</option>
+                            </select>
+                        </div>
+                        <div class="cantidad-control">
+                            <button class="cantidad-btn" onclick="cambiarCantidad(this, -1)">−</button>
+                            <span class="cantidad-display">1</span>
+                            <button class="cantidad-btn" onclick="cambiarCantidad(this, 1)">+</button>
+                        </div>
+                        <button class="btn-agregar" data-nombre="Clorox Original" data-presentacion="3 Litros" data-precio="9500" data-img="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=100">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="producto-card">
+                <div class="producto-imagen">
+                    <span class="producto-badge">🔵 Multiusos</span>
+                    <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=600" alt="Clorox Multiusos">
+                </div>
+                <div class="producto-info">
+                    <h3>Clorox Multiusos</h3>
+                    <p>Perfecto para limpieza de baños, cocinas y superficies duras. Desinfecta y elimina olores.</p>
+                    <div class="producto-features">
+                        <span class="feature-tag">🚽 Para baños</span>
+                        <span class="feature-tag">🍳 Para cocinas</span>
+                        <span class="feature-tag">🌬️ Elimina olores</span>
+                    </div>
+                    <div class="producto-precio">
+                        <span class="precio" id="precio-multiusos">$10.500</span>
+                        <span class="precio-anterior" id="precio-anterior-multiusos">$13.500</span>
+                    </div>
+                    <div class="producto-controles">
+                        <div class="presentacion-selector">
+                            <label>Selecciona la presentación:</label>
+                            <select class="presentacion-select" onchange="actualizarPrecio(this, 'multiusos')">
+                                <option value="5000|6500">1 Litro - $5.000</option>
+                                <option value="8000|10500">2 Litros - $8.000</option>
+                                <option value="10500|13500" selected>3 Litros - $10.500 ⭐</option>
+                                <option value="19500|25000">5 Litros - $19.500</option>
+                                <option value="37000|48000">10 Litros - $37.000 🏢</option>
+                            </select>
+                        </div>
+                        <div class="cantidad-control">
+                            <button class="cantidad-btn" onclick="cambiarCantidad(this, -1)">−</button>
+                            <span class="cantidad-display">1</span>
+                            <button class="cantidad-btn" onclick="cambiarCantidad(this, 1)">+</button>
+                        </div>
+                        <button class="btn-agregar" data-nombre="Clorox Multiusos" data-presentacion="3 Litros" data-precio="10500" data-img="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=100">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="producto-card">
+                <div class="producto-imagen">
+                    <span class="producto-badge">👕 Para Ropa</span>
+                    <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=600" alt="Clorox para Ropa">
+                </div>
+                <div class="producto-info">
+                    <h3>Clorox para Ropa</h3>
+                    <p>Blanquea y desinfecta tu ropa sin dañarla. Fórmula especial para telas y prendas de color.</p>
+                    <div class="producto-features">
+                        <span class="feature-tag">👖 Para telas</span>
+                        <span class="feature-tag">🌈 Seguro para colores</span>
+                        <span class="feature-tag">⚡ Acción rápida</span>
+                    </div>
+                    <div class="producto-precio">
+                        <span class="precio" id="precio-ropa">$11.000</span>
+                        <span class="precio-anterior" id="precio-anterior-ropa">$14.000</span>
+                    </div>
+                    <div class="producto-controles">
+                        <div class="presentacion-selector">
+                            <label>Selecciona la presentación:</label>
+                            <select class="presentacion-select" onchange="actualizarPrecio(this, 'ropa')">
+                                <option value="5500|7000">1 Litro - $5.500</option>
+                                <option value="8500|11000">2 Litros - $8.500</option>
+                                <option value="11000|14000" selected>3 Litros - $11.000 ⭐</option>
+                                <option value="20500|26500">5 Litros - $20.500</option>
+                                <option value="39000|50000">10 Litros - $39.000 🏢</option>
+                            </select>
+                        </div>
+                        <div class="cantidad-control">
+                            <button class="cantidad-btn" onclick="cambiarCantidad(this, -1)">−</button>
+                            <span class="cantidad-display">1</span>
+                            <button class="cantidad-btn" onclick="cambiarCantidad(this, 1)">+</button>
+                        </div>
+                        <button class="btn-agregar" data-nombre="Clorox para Ropa" data-presentacion="3 Litros" data-precio="11000" data-img="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=100">
+                            <i class="fas fa-cart-plus"></i> Agregar al Carrito
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <div>
+                <h2><i class="fas fa-shopping-cart"></i> Mi Carrito</h2>
+                <div class="cart-header-info" id="cartHeaderInfo">0 productos</div>
+            </div>
+            <button class="close-cart" id="closeCart">✕</button>
+        </div>
+        <div class="cart-body" id="cartBody">
+            <div class="cart-empty">
+                <i class="fas fa-shopping-basket"></i>
+                <p>Tu carrito está vacío</p>
+                <small>¡Agrega productos para comenzar tu pedido!</small>
+            </div>
+        </div>
+        <div class="cart-summary" id="cartSummary" style="display: none;">
+            <div class="cart-summary-details">
+                <div class="cart-summary-row">
+                    <span>Productos:</span>
+                    <strong id="cartItemCount">0</strong>
+                </div>
+                <div class="cart-summary-row">
+                    <span>Unidades:</span>
+                    <strong id="cartUnitCount">0</strong>
+                </div>
+                <div class="cart-summary-row total">
+                    <span>Total:</span>
+                    <span id="cartTotal">$0</span>
+                </div>
+            </div>
+            <button class="btn-clear-cart" id="btnClearCart">
+                <i class="fas fa-trash-alt"></i> Vaciar Carrito
+            </button>
+            <button class="btn-checkout" id="btnCheckout">
+                <i class="fab fa-whatsapp"></i> Finalizar Pedido por WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i> <span id="toastMessage">Producto agregado al carrito</span>
+    </div>
+
+    <footer class="footer" id="contacto">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🌿 Brillaseos Fresh</h3>
+                <p>Productos de limpieza ecológicos y naturales para el cuidado de tu hogar y el medio ambiente.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces</h3>
+                <a href="/html/brillaseos-fresh.html">Inicio</a>
+                <a href="#productos">Productos</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Bogotá, Colombia</p>
+                <p><i class="fas fa-phone"></i> +57 311 834 5782</p>
+                <p><i class="fas fa-envelope"></i> info@brillaseosfresh.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Horario</h3>
+                <p>Lunes - Viernes: 8am - 6pm</p>
+                <p>Sábados: 9am - 2pm</p>
+                <p>Domingos: Cerrado</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Brillaseos Fresh & Orgánicos al Natural. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/573118345782" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        let carrito = [];
+
+        function actualizarPrecio(select, tipo) {
+            const valores = select.value.split('|');
+            const precioActual = valores[0];
+            const precioAnterior = valores[1];
+            const presentacionTexto = select.options[select.selectedIndex].text;
+            const presentacion = presentacionTexto.split(' - ')[0];
+            
+            document.getElementById(`precio-${tipo}`).textContent = `$${parseInt(precioActual).toLocaleString('es-CO')}`;
+            document.getElementById(`precio-anterior-${tipo}`).textContent = `$${parseInt(precioAnterior).toLocaleString('es-CO')}`;
+            
+            const card = select.closest('.producto-card');
+            const btnAgregar = card.querySelector('.btn-agregar');
+            
+            btnAgregar.dataset.precio = precioActual;
+            btnAgregar.dataset.presentacion = presentacion;
+        }
+
+        function cambiarCantidad(btn, cambio) {
+            const cantidadDisplay = btn.parentElement.querySelector('.cantidad-display');
+            let cantidad = parseInt(cantidadDisplay.textContent);
+            cantidad += cambio;
+            
+            if (cantidad < 1) cantidad = 1;
+            if (cantidad > 99) cantidad = 99;
+            
+            cantidadDisplay.textContent = cantidad;
+        }
+
+        function updateCartUI() {
+            const cartBody = document.getElementById('cartBody');
+            const cartSummary = document.getElementById('cartSummary');
+            const cartCount = document.getElementById('cartCount');
+            const cartHeaderInfo = document.getElementById('cartHeaderInfo');
+            const cartTotal = document.getElementById('cartTotal');
+            const cartItemCount = document.getElementById('cartItemCount');
+            const cartUnitCount = document.getElementById('cartUnitCount');
+
+            // Actualizar contador del carrito
+            const totalItems = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+            cartCount.textContent = totalItems;
+            
+            // Actualizar información del header del carrito
+            cartHeaderInfo.textContent = `${carrito.length} producto${carrito.length !== 1 ? 's' : ''}`;
+
+            if (carrito.length === 0) {
+                cartBody.innerHTML = `
+                    <div class="cart-empty">
+                        <i class="fas fa-shopping-basket"></i>
+                        <p>Tu carrito está vacío</p>
+                        <small>¡Agrega productos para comenzar tu pedido!</small>
+                    </div>
+                `;
+                cartSummary.style.display = 'none';
+                return;
+            }
+
+            // Mostrar items del carrito
+            cartBody.innerHTML = carrito.map((item, index) => `
+                <div class="cart-item">
+                    <img src="${item.img}" alt="${item.nombre}" class="cart-item-img">
+                    <div class="cart-item-info">
+                        <h4>${item.nombre}</h4>
+                        <p class="cart-item-precio">Presentación: ${item.presentacion}</p>
+                        <p class="cart-item-precio">Precio unitario: $${parseInt(item.precio).toLocaleString('es-CO')}</p>
+                        <div class="cart-item-controls">
+                            <button class="qty-btn" onclick="updateCartItemQuantity(${index}, -1)">−</button>
+                            <span class="qty-display">${item.cantidad}</span>
+                            <button class="qty-btn" onclick="updateCartItemQuantity(${index}, 1)">+</button>
+                        </div>
+                        <p class="cart-item-subtotal">Subtotal: $${(item.precio * item.cantidad).toLocaleString('es-CO')}</p>
+                    </div>
+                    <button class="remove-item" onclick="removeFromCart(${index})">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            // Actualizar resumen
+            const totalUnidades = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+            const totalPrecio = carrito.reduce((sum, item) => sum + (item.precio * item.cantidad), 0);
+
+            cartItemCount.textContent = carrito.length;
+            cartUnitCount.textContent = totalUnidades;
+            cartTotal.textContent = `$${totalPrecio.toLocaleString('es-CO')}`;
+            
+            cartSummary.style.display = 'block';
+        }
+
+        function updateCartItemQuantity(index, change) {
+            carrito[index].cantidad += change;
+            
+            if (carrito[index].cantidad < 1) {
+                carrito[index].cantidad = 1;
+            }
+            if (carrito[index].cantidad > 99) {
+                carrito[index].cantidad = 99;
+            }
+            
+            updateCartUI();
+            saveCartToLocalStorage();
+        }
+
+        function removeFromCart(index) {
+            carrito.splice(index, 1);
+            updateCartUI();
+            saveCartToLocalStorage();
+            showToast('Producto eliminado del carrito');
+        }
+
+        function addToCart(button) {
+            const card = button.closest('.producto-card');
+            const cantidad = parseInt(card.querySelector('.cantidad-display').textContent);
+            const nombre = button.dataset.nombre;
+            const presentacion = button.dataset.presentacion;
+            const precio = parseInt(button.dataset.precio);
+            const img = button.dataset.img;
+
+            // Buscar si el producto ya está en el carrito
+            const existingItemIndex = carrito.findIndex(item => 
+                item.nombre === nombre && item.presentacion === presentacion
+            );
+
+            if (existingItemIndex !== -1) {
+                // Si ya existe, actualizar cantidad
+                carrito[existingItemIndex].cantidad += cantidad;
+            } else {
+                // Si no existe, agregar nuevo item
+                carrito.push({
+                    nombre,
+                    presentacion,
+                    precio,
+                    cantidad,
+                    img
+                });
+            }
+
+            // Resetear cantidad a 1
+            card.querySelector('.cantidad-display').textContent = '1';
+
+            updateCartUI();
+            saveCartToLocalStorage();
+            showToast('Producto agregado al carrito');
+            openCart();
+        }
+
+        function clearCart() {
+            if (carrito.length === 0) return;
+            
+            if (confirm('¿Estás seguro de que quieres vaciar el carrito?')) {
+                carrito = [];
+                updateCartUI();
+                saveCartToLocalStorage();
+                showToast('Carrito vaciado');
+            }
+        }
+
+        function checkout() {
+            if (carrito.length === 0) {
+                showToast('El carrito está vacío');
+                return;
+            }
+
+            const total = carrito.reduce((sum, item) => sum + (item.precio * item.cantidad), 0);
+            const itemsText = carrito.map(item => 
+                `• ${item.nombre} (${item.presentacion}) - ${item.cantidad} x $${item.precio.toLocaleString('es-CO')} = $${(item.precio * item.cantidad).toLocaleString('es-CO')}`
+            ).join('%0A');
+
+            const message = `¡Hola! Quiero realizar el siguiente pedido:%0A%0A${itemsText}%0A%0A*Total: $${total.toLocaleString('es-CO')}*%0A%0A¡Gracias!`;
+            const phone = '573118345782';
+            
+            window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            
+            toastMessage.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function openCart() {
+            document.getElementById('cartModal').classList.add('active');
+            document.getElementById('cartOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            document.getElementById('cartModal').classList.remove('active');
+            document.getElementById('cartOverlay').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function saveCartToLocalStorage() {
+            localStorage.setItem('brillaseosCart', JSON.stringify(carrito));
+        }
+
+        function loadCartFromLocalStorage() {
+            const savedCart = localStorage.getItem('brillaseosCart');
+            if (savedCart) {
+                carrito = JSON.parse(savedCart);
+                updateCartUI();
+            }
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cargar carrito desde localStorage
+            loadCartFromLocalStorage();
+            
+            // Botones agregar al carrito
+            document.querySelectorAll('.btn-agregar').forEach(button => {
+                button.addEventListener('click', function() {
+                    addToCart(this);
+                });
+            });
+
+            // Carrito functionality
+            document.getElementById('openCart').addEventListener('click', openCart);
+            document.getElementById('closeCart').addEventListener('click', closeCart);
+            document.getElementById('cartOverlay').addEventListener('click', closeCart);
+            document.getElementById('btnClearCart').addEventListener('click', clearCart);
+            document.getElementById('btnCheckout').addEventListener('click', checkout);
+
+            // Cerrar carrito con ESC
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeCart();
+                }
+            });
+        });
+
+        // Smooth scroll para navegación
+        document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    closeCart();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Orgánicos al Natural: productos orgánicos para el cuidado del cuerpo, elaborados con ingredientes 100% naturales y libres de químicos.">
+    <title>Orgánicos al Natural | Cuidado Corporal Orgánico</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" href="https://cdn    -icons-png.flaticon.com/512/2909/2909763.png">
+    </head>
+    <body>
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container">
+        <div class="logo">🌸 Orgánicos al Natural</div>
+        <nav>
+            <ul>
+            <li><a href="../html/index.html">Inicio</a></li>
+            <li><a href="../html/brillaseos-fresh.html">Brillaseos Fresh</a></li>
+            <li><a href="../html/organicos.html" class="active">Orgánicos al Natural</a></li>
+            <li><a href="/brillaseos/html/contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+        <div class="cart-icon" id="cart-icon">🛒 <span id="cart-count">0</span></div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+        <div class="hero-content">
+            <div class="hero-banner">💆 Belleza Natural desde Adentro</div>
+            <h1>Orgánicos al Natural</h1>
+            <p>Cuidado corporal 100% orgánico y natural 🌸</p>
+        </div>
+        </div>
+    </section>
+
+    <!-- DESCRIPCIÓN -->
+    <section class="nosotros">
+        <div class="container">
+        <h2>Belleza Natural para tu Cuerpo</h2>
+        <p>
+            <strong>Orgánicos al Natural</strong> es nuestra línea especializada en cuidado corporal orgánico. 
+            Cada producto está elaborado con ingredientes 100% naturales, libres de parabenos, sulfatos y 
+            químicos agresivos. Porque tu piel merece lo mejor que la naturaleza tiene para ofrecer.
+        </p>
+        </div>
+    </section>
+
+    <!-- CATÁLOGO DE PRODUCTOS -->
+    <section class="destacados">
+        <div class="container">
+        <h2>Nuestros Productos Orgánicos</h2>
+        <div class="grid" id="product-list">
+            <div class="card" data-name="Jabón Corporal de Avena" data-price="12000">
+            <img src="https://cdn.pixabay.com/photo/2016/11/19/14/00/aroma-1835618_1280.jpg" alt="Jabón corporal de avena">
+            <h3>Jabón Corporal de Avena</h3>
+            <p>Hidrata y suaviza tu piel. Ideal para pieles sensibles. Con avena orgánica y miel pura.</p>
+            <button class="add-to-cart">Agregar al carrito 🛒</button>
+            </div>
+
+            <div class="card" data-name="Shampoo Natural de Romero" data-price="18000">
+            <img src="https://cdn.pixabay.com/photo/2019/07/15/10/26/soap-4339097_1280.jpg" alt="Shampoo natural de romero">
+            <h3>Shampoo Natural de Romero</h3>
+            <p>Fortalece y estimula el crecimiento del cabello. Sin sulfatos ni siliconas. Romero orgánico.</p>
+            <button class="add-to-cart">Agregar al carrito 🛒</button>
+            </div>
+
+            <div class="card" data-name="Acondicionador de Aloe Vera" data-price="16000">
+            <img src="https://cdn.pixabay.com/photo/2017/08/01/23/43/soap-2566975_1280.jpg" alt="Acondicionador de aloe vera">
+            <h3>Acondicionador de Aloe Vera</h3>
+            <p>Repara y desenreda sin pesar. Aloe vera puro y aceites naturales para cabello sedoso.</p>
+            <button class="add-to-cart">Agregar al carrito 🛒</button>
+            </div>
+
+            <div class="card" data-name="Crema Corporal de Coco" data-price="19000">
+            <img src="https://cdn.pixabay.com/photo/2020/02/16/15/28/soap-4853459_1280.jpg" alt="Crema corporal de coco">
+            <h3>Crema Corporal de Coco</h3>
+            <p>Hidratación profunda y duradera. Aceite de coco orgánico y manteca de karité natural.</p>
+            <button class="add-to-cart">Agregar al carrito 🛒</button>
+            </div>
+
+            <div class="card" data-name="Exfoliante de Café" data-price="15000">
+            <img src="https://cdn.pixabay.com/photo/2019/04/05/11/15/soap-4105395_1280.jpg" alt="Exfoliante de café">
+            <h3>Exfoliante de Café</h3>
+            <p>Elimina células muertas y estimula la circulación. Café orgánico y azúcar morena.</p>
+            <button class="add-to-cart">Agregar al carrito 🛒</button>
+            </div>
+
+            <div class="card" data-name="Sérum Facial Antiedad" data-price="25000">
+            <img src="https://cdn.pixabay.com/photo/2018/01/15/07/52/woman-3083379_1280.jpg" alt="Serum facial">
+            <h3>Sérum Facial Antiedad</h3>
+            <p>Reduce líneas de expresión. Aceite de rosa mosqueta y ácido hialurónico vegetal.</p>
+            <button class="add-to-cart">Agregar al carrito 🛒</button>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- CARRITO MODAL -->
+    <div id="cart-modal" class="cart-modal">
+        <div class="cart-content">
+        <h2>🛍️ Tu Carrito</h2>
+        <ul id="cart-items"></ul>
+        <p id="cart-total">Total: $0</p>
+        <div class="cart-actions">
+            <button id="checkout">Enviar por WhatsApp 💬</button>
+            <button id="close-cart">Cerrar ❌</button>
+        </div>
+        </div>
+    </div>
+
+    <!-- CALL TO ACTION -->
+    <section class="newsletter">
+        <div class="container">
+        <h2>¿Listo para cuidar tu piel naturalmente?</h2>
+        <p>Contáctanos por WhatsApp y recibe asesoría personalizada. ¡Descuentos especiales en tu primera compra!</p>
+        <a href="https://wa.me/573118345782" class="btn">Contactar por WhatsApp</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+        <p>© 2025 Orgánicos al Natural. Todos los derechos reservados.</p>
+        <div class="social-links">
+            <a href="https://www.facebook.com/share/1BTBVXPvJS/" aria-label="Facebook">📘 Facebook</a>
+            <a href="#" aria-label="Instagram">📷 Instagram</a>
+            <a href="#" aria-label="Twitter">🐦 Twitter</a>
+        </div>
+        </div>
+    </footer>
+
+    <script src="/brillaseos/js/script.js"></script>
+    </body>
+    </html>

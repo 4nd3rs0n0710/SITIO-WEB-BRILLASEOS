@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Brillaseos Fresh & Orgánicos al Natural — Productos de aseo y cuidado personal inspirados en la naturaleza.">
+    <title>Brillaseos Fresh & Orgánicos al Natural</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="./css/index.css">
+    <link rel="stylesheet" href="./css/style.css">
+
+    <!-- Ícono -->
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/2909/2909763.png">
+
+    <!-- Fuente -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Animaciones AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fafafa;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background-color: #1B5E20;
+            color: white;
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        nav a {
+            color: #fff;
+            font-weight: 500;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: #FFC107;
+        }
+
+        /* HERO SLIDER */
+        .hero-slider {
+            position: relative;
+            width: 100%;
+            height: 65vh;
+            overflow: hidden;
+        }
+
+        .slide {
+            width: 100%;
+            height: 65vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+            padding: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            color: white;
+            opacity: 0;
+            transition: opacity 1.4s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide-1 {
+            background: linear-gradient(135deg, #1B5E20, #43A047);
+        }
+
+        .slide-2 {
+            background: linear-gradient(135deg, #43A047, #66BB6A);
+        }
+
+        .slide-3 {
+            background: linear-gradient(135deg, #2E7D32, #1B5E20);
+        }
+
+        .slide h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            text-shadow: 0 3px 8px rgba(0,0,0,0.4);
+        }
+
+        .slide p {
+            max-width: 650px;
+            font-size: 1.2rem;
+        }
+
+        /* CATEGORÍAS */
+        .categories-container {
+            padding: 4rem 1rem;
+            text-align: center;
+        }
+
+        .categories-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #1B5E20;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 2.2rem;
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .category-card {
+            background: #fff;
+            padding: 2.2rem;
+            border-radius: 22px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+            transition: .35s ease;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+        }
+
+        .category-img {
+            width: 100px;
+            margin-bottom: 1rem;
+        }
+
+        .category-btn {
+            background: #FFC107;
+            color: #1B5E20;
+            padding: 0.9rem 1.8rem;
+            border-radius: 30px;
+            border: none;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        /* BENEFICIOS */
+        .benefits {
+            text-align: center;
+            padding: 4rem 1rem;
+            background: #F1F8E9;
+        }
+
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 2rem;
+            width: 90%;
+            margin: auto;
+        }
+
+        .benefit-box {
+            padding: 2rem;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .benefit-box h3 {
+            color: #1B5E20;
+            margin-bottom: .5rem;
+        }
+
+        /* TESTIMONIOS */
+        .testimonials {
+            padding: 4rem 1rem;
+            background: white;
+            text-align: center;
+        }
+
+        .testimonials-grid {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .testimonial-card {
+            padding: 2rem;
+            background: #F1F8E9;
+            border-radius: 18px;
+            font-size: .95rem;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            background: #1B5E20;
+            color: white;
+            margin-top: 4rem;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #25D366;
+            color: white;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            font-size: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            transition: .3s;
+            box-shadow: 0 4px 12px rgba(37,211,102,0.5);
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.12);
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container">
+            <div class="logo">🌿 Brillaseos Fresh</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Inicio</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SLIDER -->
+    <section class="hero-slider">
+        <div class="slide slide-1 active">
+            <h1>Limpieza Natural para tu Hogar</h1>
+            <p>Productos ecológicos que cuidan tu hogar y el planeta.</p>
+        </div>
+
+        <div class="slide slide-2">
+            <h1>Ingredientes 100% Biodegradables</h1>
+            <p>Más limpieza, menos contaminación. La naturaleza te lo agradece.</p>
+        </div>
+
+        <div class="slide slide-3">
+            <h1>Cuida tu Hogar y tu Salud</h1>
+            <p>Sin químicos agresivos. Solo ingredientes seguros y naturales.</p>
+        </div>
+    </section>
+
+    <!-- CATEGORÍAS -->
+    <section class="categories-container">
+        <h2 class="categories-title" data-aos="fade-up">Nuestras Categorías</h2>
+
+        <div class="categories-grid">
+
+            <!-- BRILLASEOS -->
+            <div class="category-card" data-aos="fade-up" onclick="location.href='../html/brillaseos-fresh.html'">
+                <img src="https://cdn-icons-png.flaticon.com/512/6238/6238107.png" class="category-img">
+                <h3>Brillaseos Fresh</h3>
+                <p>Productos biodegradables para el hogar.</p>
+                <button class="category-btn" onclick="event.stopPropagation(); location.href='../html/brillaseos-fresh.html'">
+                    Ver productos
+                </button>
+            </div>
+
+            <!-- ORGÁNICOS -->
+            <div class="category-card" data-aos="fade-up" data-aos-delay="150"
+                onclick="location.href='../html/organicos.html'">
+                <img src="https://cdn-icons-png.flaticon.com/512/4149/4149678.png" class="category-img">
+                <h3>Orgánicos al Natural</h3>
+                <p>Productos personales 100% orgánicos.</p>
+                <button class="category-btn" onclick="event.stopPropagation(); location.href='../html/organicos.html'">
+                    Ver productos
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- BENEFICIOS -->
+    <section class="benefits">
+        <h2 class="categories-title" data-aos="fade-up">Beneficios</h2>
+
+        <div class="benefit-grid">
+            <div class="benefit-box" data-aos="zoom-in">
+                <h3>♻️ Ecológicos</h3>
+                <p>Ingredientes que respetan el medio ambiente.</p>
+            </div>
+
+            <div class="benefit-box" data-aos="zoom-in" data-aos-delay="100">
+                <h3>🌿 Naturales</h3>
+                <p>Sin químicos agresivos ni irritantes.</p>
+            </div>
+
+            <div class="benefit-box" data-aos="zoom-in" data-aos-delay="200">
+                <h3>✨ Alta Efectividad</h3>
+                <p>Poder real de limpieza garantizado.</p>
+            </div>
+
+            <div class="benefit-box" data-aos="zoom-in" data-aos-delay="300">
+                <h3>❤️ Seguro para la Familia</h3>
+                <p>Cuidado para niños, mascotas y adultos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section class="testimonials">
+        <h2 class="categories-title" data-aos="fade-up">Lo que dicen nuestros clientes</h2>
+        <div class="categories-underline"></div>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card" data-aos="fade-right">
+                ⭐⭐⭐⭐⭐<br><br>
+                “Los detergentes dejan la ropa con un olor fresco y natural. ¡Recomendadísimos!”
+                <br><strong>- Mariana G.</strong>
+            </div>
+
+            <div class="testimonial-card" data-aos="fade-up">
+                ⭐⭐⭐⭐⭐<br><br>
+                “Me encantan los productos orgánicos, mi piel mejoró muchísimo.”
+                <br><strong>- Andrea R.</strong>
+            </div>
+
+            <div class="testimonial-card" data-aos="fade-left">
+                ⭐⭐⭐⭐⭐<br><br>
+                “La mejor línea ecológica que he usado. Limpieza total.”
+                <br><strong>- Juan P.</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2025 Brillaseos Fresh & Orgánicos al Natural. Todos los derechos reservados.</p>
+        <p>💬 ¿Dudas? <a href="https://wa.me/573118345782" target="_blank" style="color:#FFC107">Contáctanos por WhatsApp</a></p>
+    </footer>
+
+    <a href="https://wa.me/573118345782" class="whatsapp-float" target="_blank">💬</a>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init();</script>
+
+    <!-- SLIDER JS -->
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll(".slide");
+
+        setInterval(() => {
+            slides[currentSlide].classList.remove("active");
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add("active");
+        }, 4500);
+    </script>
+
+</body>
+
+</html>
