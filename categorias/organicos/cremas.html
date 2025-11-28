@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cremas corporales orgánicas de Orgánicos al Natural: Hidratación profunda con ingredientes 100% naturales.">
+    <title>🧴 Cremas Corporales Orgánicas | Orgánicos al Natural</title>
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/2909/2909763.png">
+    <script src="https://kit.fontawesome.com/a2d9d5f7a4.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* Estilos Base y Tipografía */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: #fafafa; color: #333; overflow-x: hidden; }
+        
+        /* Navbar (Fondo, Estructura, Logo) */
+        .navbar { background: linear-gradient(135deg, #1B5E20, #2E7D32); color: white; padding: 1rem 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+        .navbar .container { width: 90%; max-width: 1400px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+        
+        /* Navbar Links */
+        nav ul { display: flex; gap: 2rem; list-style: none; align-items: center; }
+        nav a { color: #fff; font-weight: 500; transition: .3s; text-decoration: none; position: relative; }
+        nav a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: #FFC107; transition: .3s; }
+        nav a:hover::after { width: 100%; }
+        
+        /* Botón Volver */
+        .back-btn { background: rgba(255,255,255,0.15); color: white; padding: 0.7rem 1.2rem; border-radius: 25px; text-decoration: none; font-weight: 600; transition: .3s; border: 2px solid rgba(255,255,255,0.3); display: flex; align-items: center; gap: 0.5rem; }
+        .back-btn:hover { background: rgba(255,193,7,0.2); border-color: #FFC107; transform: translateX(-3px); }
+
+        /* Icono de Carrito */
+        .cart-icon { position: relative; cursor: pointer; font-size: 1.5rem; transition: .3s; background: rgba(255,255,255,0.15); padding: 0.8rem 1.2rem; border-radius: 30px; display: flex; align-items: center; justify-content: center; gap: 0.5rem; border: 2px solid rgba(255,255,255,0.3); }
+        .cart-icon:hover { transform: scale(1.05); background: rgba(255,193,7,0.2); border-color: #FFC107; }
+        .cart-text { display: none; }
+        .cart-badge { position: absolute; top: -5px; right: -5px; background: linear-gradient(135deg, #FF5722, #FF6F00); color: white; border-radius: 50%; min-width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold; padding: 0 6px; border: 2px solid #1B5E20; box-shadow: 0 2px 8px rgba(255,87,34,0.5); }
+        
+        /* Breadcrumb (Volver a Categorías) */
+        .breadcrumb { padding: 2rem 1rem 1rem; text-align: center; }
+        .breadcrumb a { color: #1B5E20; text-decoration: none; font-weight: 600; font-size: 1.1rem; transition: .3s; }
+        .breadcrumb a:hover { text-decoration: underline; color: #2E7D32; }
+
+        /* Encabezado de Categoría (Hero Section - Adaptado) */
+        .category-header { background: linear-gradient(135deg, rgba(27,94,32,0.95), rgba(102,187,106,0.95)), url('https://images.unsplash.com/photo-1544365775-f938b8156108?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') center/cover; padding: 6rem 2rem; text-align: center; color: white; }
+        .category-header h1 { font-size: 3.5rem; margin-bottom: 1.5rem; font-weight: 800; text-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        .category-header p { max-width: 700px; font-size: 1.3rem; line-height: 1.6; margin: 0 auto; }
+
+        /* Sección de Productos */
+        .products-section { padding: 5rem 1rem; max-width: 1400px; margin: 0 auto; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 3rem; max-width: 1200px; margin: 0 auto; }
+
+        /* Tarjeta de Producto */
+        .product-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08); transition: .4s ease; display: flex; flex-direction: column; align-items: center; }
+        .product-card:hover { transform: translateY(-12px); box-shadow: 0 15px 40px rgba(0,0,0,0.15); }
+        
+        .product-image-container { position: relative; height: 280px; width: 100%; overflow: hidden; background: #f5f5f5; }
+        .product-image-container img { width: 100%; height: 100%; object-fit: cover; transition: .5s; }
+        .product-card:hover .product-image-container img { transform: scale(1.1); }
+        
+        .product-badge { position: absolute; top: 15px; left: 15px; background: #FFC107; color: #1B5E20; padding: 0.5rem 1.2rem; border-radius: 20px; font-size: 0.9rem; font-weight: 700; z-index: 2; }
+        
+        .product-info { padding: 2rem; display: flex; flex-direction: column; align-items: center; text-align: center; flex-grow: 1; width: 100%; }
+        .product-info h3 { font-size: 1.5rem; color: #1B5E20; margin-bottom: 1rem; font-weight: 700; }
+        .product-info p { color: #666; font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.5rem; flex-grow: 1; }
+        
+        .product-features { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; margin-bottom: 1.5rem; }
+        .feature-tag { background: #E8F5E9; color: #2E7D32; padding: 0.4rem 1rem; border-radius: 15px; font-size: 0.85rem; font-weight: 500; }
+        
+        /* Sección de Precio y Presentación */
+        .product-price-section { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; margin-bottom: 1.5rem; }
+        .price-container { display: flex; align-items: baseline; gap: 10px; }
+        .price { font-size: 2rem; color: #1B5E20; font-weight: 800; }
+        .original-price { font-size: 1rem; color: #999; text-decoration: line-through; }
+
+        /* Selector de Presentación (Dropdown) */
+        .presentation-select-group { width: 80%; max-width: 300px; margin: 1rem auto; text-align: left; }
+        .presentation-select-group label { display: block; font-weight: 600; color: #1B5E20; margin-bottom: 0.5rem; font-size: 0.9rem; }
+        .presentation-select { 
+            width: 100%; 
+            padding: 0.75rem 1rem; 
+            border: 2px solid #ddd; 
+            border-radius: 10px; 
+            font-size: 1rem; 
+            appearance: none; 
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%231B5E20' d='M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z'/%3E%3Csvg") no-repeat right 1rem center / 1.5em, white;
+            cursor: pointer;
+            transition: border-color .3s;
+        }
+        .presentation-select:hover, .presentation-select:focus { border-color: #2E7D32; outline: none; }
+
+        /* Control de Cantidad (+/-) en la Tarjeta */
+        .qty-control-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0; 
+            width: 80%; 
+            max-width: 250px;
+            margin: 1rem auto;
+            background: #f0f0f0;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .qty-btn-card {
+            background: #1B5E20;
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: background .3s, transform .1s;
+        }
+        .qty-btn-card.decrease { border-radius: 15px 0 0 15px; }
+        .qty-btn-card.increase { border-radius: 0 15px 15px 0; }
+
+        .qty-btn-card:hover { background: #2E7D32; }
+        .qty-btn-card:active { transform: scale(0.95); }
+        .qty-display-card {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #333;
+            width: 40px;
+            text-align: center;
+            padding: 0.5rem 0;
+            background: white;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Botón de Agregar al Carrito */
+        .btn-agregar { background: linear-gradient(135deg, #FFC107, #FFD54F); color: #1B5E20; padding: 1.2rem 1.5rem; border-radius: 30px; border: none; font-weight: 700; font-size: 1.05rem; cursor: pointer; transition: .3s; display: flex; align-items: center; justify-content: center; gap: 0.7rem; width: 80%; max-width: 300px; margin: 1.5rem auto 0; }
+        .btn-agregar:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255,193,7,0.4); }
+        .btn-agregar:active { transform: scale(0.98); }
+
+        /* ------------------ Modal del Carrito (MISMO DISEÑO) ------------------ */
+        .cart-modal { position: fixed; top: 0; right: -100%; width: 100%; max-width: 500px; height: 100vh; background: white; box-shadow: -5px 0 30px rgba(0,0,0,0.2); z-index: 2000; transition: .4s; display: flex; flex-direction: column; }
+        .cart-modal.active { right: 0; }
+        .cart-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(0,0,0,0.5); z-index: 1999; opacity: 0; pointer-events: none; transition: .3s; }
+        .cart-overlay.active { opacity: 1; pointer-events: all; }
+        .cart-header { background: linear-gradient(135deg, #1B5E20, #2E7D32); color: white; padding: 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+        .cart-header h2 { font-size: 1.5rem; display: flex; align-items: center; gap: 0.5rem; }
+        .close-cart { background: rgba(255,255,255,0.2); border: none; color: white; width: 40px; height: 40px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; transition: .3s; }
+        .close-cart:hover { background: rgba(255,255,255,0.3); transform: rotate(90deg); }
+        .cart-body { padding: 1.5rem; overflow-y: auto; flex: 1; }
+        .cart-empty { text-align: center; padding: 4rem 1rem; color: #999; }
+        .cart-empty i { font-size: 5rem; margin-bottom: 1.5rem; opacity: 0.3; color: #1B5E20; }
+        .cart-item { display: flex; gap: 1rem; padding: 1.2rem; background: #f9f9f9; border-radius: 15px; margin-bottom: 1rem; position: relative; align-items: center; }
+        .cart-item-img { width: 90px; height: 90px; border-radius: 12px; object-fit: cover; }
+        .cart-item-info { flex: 1; }
+        .cart-item-info h4 { font-size: 1rem; color: #1B5E20; margin-bottom: 0.5rem; padding-right: 30px; }
+        .cart-item-precio { font-size: 0.9rem; color: #666; }
+        .cart-item-subtotal { font-size: 1.1rem; color: #1B5E20; font-weight: 700; margin-top: 0.5rem; }
+        /* Estilos para el control de cantidad en el modal */
+        .cart-item-controls { display: flex; align-items: center; gap: 0.8rem; margin-top: 0.8rem; background: white; padding: 0.5rem; border-radius: 10px; width: fit-content; }
+        .qty-btn { background: #1B5E20; color: white; border: none; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: .3s; }
+        .qty-btn:hover { background: #2E7D32; }
+        .qty-display { font-weight: 700; min-width: 30px; text-align: center; }
+        .remove-item { position: absolute; top: 12px; right: 12px; background: #FF5722; color: white; border: none; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; transition: .3s; }
+        .remove-item:hover { background: #D32F2F; transform: rotate(90deg); }
+        .cart-summary { background: white; padding: 1.5rem; border-top: 3px solid #E8F5E9; box-shadow: 0 -5px 20px rgba(0,0,0,0.08); }
+        .cart-summary-row { display: flex; justify-content: space-between; padding: 0.5rem 0; font-size: 0.95rem; color: #666; }
+        .cart-summary-row.total { font-size: 1.6rem; font-weight: 800; color: #1B5E20; border-top: 2px solid #E8F5E9; padding-top: 1rem; margin-top: 0.5rem; }
+        .btn-clear-cart { width: 100%; background: #f5f5f5; color: #666; padding: 0.9rem; border: 2px dashed #ddd; border-radius: 12px; font-weight: 600; cursor: pointer; transition: .3s; margin-bottom: 1rem; }
+        .btn-clear-cart:hover { background: #ffebee; color: #D32F2F; border-color: #D32F2F; }
+        .btn-checkout { width: 100%; background: linear-gradient(135deg, #25D366, #128C7E); color: white; padding: 1.3rem; border: none; border-radius: 15px; font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: .3s; display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+        .btn-checkout:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(37,211,102,0.4); }
+
+        /* Footer y WhatsApp Float Button (Sin Cambios) */
+        .footer { background: linear-gradient(135deg, #1B5E20, #2E7D32); color: white; padding: 3rem 1rem 1.5rem; margin-top: 5rem; }
+        .footer-content { max-width: 1200px; margin: 0 auto 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+        .footer-section h3 { margin-bottom: 1rem; font-size: 1.2rem; }
+        .footer-section p, .footer-section a { color: rgba(255,255,255,0.8); line-height: 1.8; text-decoration: none; display: block; }
+        .footer-section a:hover { color: #FFC107; }
+        .footer-bottom { text-align: center; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); opacity: 0.8; }
+        .whatsapp-float { position: fixed; bottom: 25px; right: 25px; background: linear-gradient(135deg, #25D366, #128C7E); color: white; width: 65px; height: 65px; border-radius: 50%; font-size: 2rem; display: flex; justify-content: center; align-items: center; text-decoration: none; transition: .3s; box-shadow: 0 6px 20px rgba(37,211,102,0.4); z-index: 1000; }
+        .whatsapp-float:hover { transform: scale(1.15); }
+
+        /* Media Queries */
+        @media (max-width: 768px) {
+            .category-header h1 { font-size: 2.2rem; }
+            .category-header p { font-size: 1rem; }
+            .products-grid { grid-template-columns: 1fr; gap: 2rem; }
+            nav ul { display: none; }
+            .navbar .container { justify-content: space-between; }
+            .back-text { display: none; }
+            .cart-modal { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container">
+            <div class="logo">🌸 Orgánicos al Natural</div>
+            <nav>
+                <ul>
+                    <li><a href="/html/organicos.html" class="back-btn">
+                        <i class="fas fa-arrow-left"></i>
+                        <span class="back-text">Volver</span>
+                    </a></li>
+                    <li><a href="/html/index.html">Inicio</a></li>
+                    <li><a href="/html/brillaseos-fresh.html">Productos de Aseo</a></li>
+                    <li><a href="/html/organicos.html">Orgánicos</a></li>
+                    <li><a href="../contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="cart-icon" id="openCart">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-badge" id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="category-header">
+        <h1>🧴 Cremas Corporales Orgánicas</h1>
+        <p>Hidratación profunda con ingredientes 100% naturales</p>
+    </section>
+
+    <div class="breadcrumb">
+        <a href="/html/organicos.html">← Volver a Categorías</a>
+    </div>
+
+    <section class="products-section">
+        <div class="products-grid" id="product-list">
+            
+            <div class="product-card" data-aos="fade-up" data-name="Crema Corporal de Coco" data-img="https://cdn.pixabay.com/photo/2020/02/16/15/28/soap-4853459_1280.jpg">
+                <div class="product-image-container">
+                    <img src="https://cdn.pixabay.com/photo/2020/02/16/15/28/soap-4853459_1280.jpg" alt="Crema de coco">
+                    <span class="product-badge">Coco Orgánico</span>
+                </div>
+                <div class="product-info">
+                    <h3>Crema Corporal de Coco</h3>
+                    <p>Hidratación profunda y duradera. Aceite de coco orgánico y manteca de karité natural.</p>
+                    <div class="product-features">
+                        <span class="feature-tag">🥥 Hidratante</span>
+                        <span class="feature-tag">🌱 Vegana</span>
+                        <span class="feature-tag">✨ Karité</span>
+                    </div>
+                    
+                    <div class="product-price-section">
+                        <div class="price-container">
+                            <div class="price" id="price-1">$19.000</div>
+                            <div class="original-price" id="original-price-1">$21.000</div>
+                        </div>
+                    </div>
+
+                    <div class="presentation-select-group">
+                        <label for="presentacion-1">Selecciona la presentación:</label>
+                        <select class="presentation-select" id="presentacion-1" data-product-id="1">
+                            <option value="19000,21000,250ml">250ml - $19.000</option>
+                            <option value="35000,40000,500ml" selected>500ml - $35.000</option>
+                        </select>
+                    </div>
+
+                    <div class="qty-control-card" data-product-id="1">
+                        <button class="qty-btn-card decrease" data-product-id="1">-</button>
+                        <span class="qty-display-card" id="qty-1">1</span>
+                        <button class="qty-btn-card increase" data-product-id="1">+</button>
+                    </div>
+
+                    <button class="btn-agregar add-to-cart" data-product-id="1">Agregar al carrito <i class="fas fa-cart-plus"></i></button>
+                </div>
+            </div>
+
+            <div class="product-card" data-aos="fade-up" data-aos-delay="150" data-name="Crema de Manteca de Karité" data-img="https://cdn.pixabay.com/photo/2017/09/07/19/43/soap-2726387_1280.jpg">
+                <div class="product-image-container">
+                    <img src="https://cdn.pixabay.com/photo/2017/09/07/19/43/soap-2726387_1280.jpg" alt="Crema de karité">
+                    <span class="product-badge">Nutrición Ultra</span>
+                </div>
+                <div class="product-info">
+                    <h3>Crema de Manteca de Karité</h3>
+                    <p>Nutrición intensiva para piel seca. Rica en vitaminas A y E, textura suave y sedosa.</p>
+                    <div class="product-features">
+                        <span class="feature-tag">💪 Intensiva</span>
+                        <span class="feature-tag">A+E Vitamina</span>
+                        <span class="feature-tag">🌿 Natural</span>
+                    </div>
+                    
+                    <div class="product-price-section">
+                        <div class="price-container">
+                            <div class="price" id="price-2">$22.000</div>
+                            <div class="original-price" id="original-price-2">$25.000</div>
+                        </div>
+                    </div>
+
+                    <div class="presentation-select-group">
+                        <label for="presentacion-2">Selecciona la presentación:</label>
+                        <select class="presentation-select" id="presentacion-2" data-product-id="2">
+                            <option value="22000,25000,250ml" selected>250ml - $22.000</option>
+                            <option value="40000,45000,500ml">500ml - $40.000</option>
+                        </select>
+                    </div>
+
+                    <div class="qty-control-card" data-product-id="2">
+                        <button class="qty-btn-card decrease" data-product-id="2">-</button>
+                        <span class="qty-display-card" id="qty-2">1</span>
+                        <button class="qty-btn-card increase" data-product-id="2">+</button>
+                    </div>
+
+                    <button class="btn-agregar add-to-cart" data-product-id="2">Agregar al carrito <i class="fas fa-cart-plus"></i></button>
+                </div>
+            </div>
+
+            <div class="product-card" data-aos="fade-up" data-aos-delay="300" data-name="Crema Hidratante de Aloe Vera" data-img="https://cdn.pixabay.com/photo/2019/07/15/10/26/soap-4339097_1280.jpg">
+                <div class="product-image-container">
+                    <img src="https://cdn.pixabay.com/photo/2019/07/15/10/26/soap-4339097_1280.jpg" alt="Crema de aloe">
+                    <span class="product-badge">Ideal Piel Sensible</span>
+                </div>
+                <div class="product-info">
+                    <h3>Crema Hidratante de Aloe Vera</h3>
+                    <p>Frescura y hidratación ligera. Aloe vera puro, ideal para todo tipo de piel.</p>
+                    <div class="product-features">
+                        <span class="feature-tag">💦 Ligera</span>
+                        <span class="feature-tag">🍃 Aloe Puro</span>
+                        <span class="feature-tag">☀️ Calmante</span>
+                    </div>
+                    
+                    <div class="product-price-section">
+                        <div class="price-container">
+                            <div class="price" id="price-3">$17.000</div>
+                            <div class="original-price" id="original-price-3">$20.000</div>
+                        </div>
+                    </div>
+
+                    <div class="presentation-select-group">
+                        <label for="presentacion-3">Selecciona la presentación:</label>
+                        <select class="presentation-select" id="presentacion-3" data-product-id="3">
+                            <option value="17000,20000,250ml" selected>250ml - $17.000</option>
+                            <option value="30000,35000,500ml">500ml - $30.000</option>
+                        </select>
+                    </div>
+
+                    <div class="qty-control-card" data-product-id="3">
+                        <button class="qty-btn-card decrease" data-product-id="3">-</button>
+                        <span class="qty-display-card" id="qty-3">1</span>
+                        <button class="qty-btn-card increase" data-product-id="3">+</button>
+                    </div>
+
+                    <button class="btn-agregar add-to-cart" data-product-id="3">Agregar al carrito <i class="fas fa-cart-plus"></i></button>
+                </div>
+            </div>
+
+            <div class="product-card" data-aos="fade-up" data-aos-delay="450" data-name="Crema Nutritiva de Aguacate" data-img="https://cdn.pixabay.com/photo/2016/11/29/11/24/bath-1869032_1280.jpg">
+                <div class="product-image-container">
+                    <img src="https://cdn.pixabay.com/photo/2016/11/29/11/24/bath-1869032_1280.jpg" alt="Crema de aguacate">
+                    <span class="product-badge">Aceite Natural</span>
+                </div>
+                <div class="product-info">
+                    <h3>Crema Nutritiva de Aguacate</h3>
+                    <p>Restaura y suaviza la piel. Aceite de aguacate y vitamina E natural.</p>
+                    <div class="product-features">
+                        <span class="feature-tag">🥑 Nutritiva</span>
+                        <span class="feature-tag">E Vitamina</span>
+                        <span class="feature-tag">💚 Restauradora</span>
+                    </div>
+                    
+                    <div class="product-price-section">
+                        <div class="price-container">
+                            <div class="price" id="price-4">$20.000</div>
+                            <div class="original-price" id="original-price-4">$23.000</div>
+                        </div>
+                    </div>
+
+                    <div class="presentation-select-group">
+                        <label for="presentacion-4">Selecciona la presentación:</label>
+                        <select class="presentation-select" id="presentacion-4" data-product-id="4">
+                            <option value="20000,23000,250ml" selected>250ml - $20.000</option>
+                            <option value="36000,42000,500ml">500ml - $36.000</option>
+                        </select>
+                    </div>
+
+                    <div class="qty-control-card" data-product-id="4">
+                        <button class="qty-btn-card decrease" data-product-id="4">-</button>
+                        <span class="qty-display-card" id="qty-4">1</span>
+                        <button class="qty-btn-card increase" data-product-id="4">+</button>
+                    </div>
+
+                    <button class="btn-agregar add-to-cart" data-product-id="4">Agregar al carrito <i class="fas fa-cart-plus"></i></button>
+                </div>
+            </div>
+
+            <div class="product-card" data-aos="fade-up" data-aos-delay="600" data-name="Crema Antiedad de Rosa Mosqueta" data-img="https://cdn.pixabay.com/photo/2018/01/15/07/52/woman-3083379_1280.jpg">
+                <div class="product-image-container">
+                    <img src="https://cdn.pixabay.com/photo/2018/01/15/07/52/woman-3083379_1280.jpg" alt="Crema rosa mosqueta">
+                    <span class="product-badge">Premium</span>
+                </div>
+                <div class="product-info">
+                    <h3>Crema Antiedad de Rosa Mosqueta</h3>
+                    <p>Reduce líneas de expresión y mejora elasticidad. Aceite de rosa mosqueta orgánico.</p>
+                    <div class="product-features">
+                        <span class="feature-tag">🌹 Antiedad</span>
+                        <span class="feature-tag">✨ Elasticidad</span>
+                        <span class="feature-tag">Orgánica</span>
+                    </div>
+                    
+                    <div class="product-price-section">
+                        <div class="price-container">
+                            <div class="price" id="price-5">$25.000</div>
+                            <div class="original-price" id="original-price-5">$29.000</div>
+                        </div>
+                    </div>
+
+                    <div class="presentation-select-group">
+                        <label for="presentacion-5">Selecciona la presentación:</label>
+                        <select class="presentation-select" id="presentacion-5" data-product-id="5">
+                            <option value="25000,29000,250ml" selected>250ml - $25.000</option>
+                            <option value="45000,52000,500ml">500ml - $45.000</option>
+                        </select>
+                    </div>
+
+                    <div class="qty-control-card" data-product-id="5">
+                        <button class="qty-btn-card decrease" data-product-id="5">-</button>
+                        <span class="qty-display-card" id="qty-5">1</span>
+                        <button class="qty-btn-card increase" data-product-id="5">+</button>
+                    </div>
+
+                    <button class="btn-agregar add-to-cart" data-product-id="5">Agregar al carrito <i class="fas fa-cart-plus"></i></button>
+                </div>
+            </div>
+
+            <div class="product-card" data-aos="fade-up" data-aos-delay="750" data-name="Crema Corporal de Lavanda" data-img="https://cdn.pixabay.com/photo/2019/04/05/11/15/soap-4105395_1280.jpg">
+                <div class="product-image-container">
+                    <img src="https://cdn.pixabay.com/photo/2019/04/05/11/15/soap-4105395_1280.jpg" alt="Crema de lavanda">
+                    <span class="product-badge">Relajante</span>
+                </div>
+                <div class="product-info">
+                    <h3>Crema Corporal de Lavanda</h3>
+                    <p>Hidrata y relaja. Aceite esencial de lavanda, perfecto para antes de dormir.</p>
+                    <div class="product-features">
+                        <span class="feature-tag">🛌 Relajante</span>
+                        <span class="feature-tag">💜 Lavanda</span>
+                        <span class="feature-tag">🌙 Noche</span>
+                    </div>
+                    
+                    <div class="product-price-section">
+                        <div class="price-container">
+                            <div class="price" id="price-6">$18.000</div>
+                            <div class="original-price" id="original-price-6">$20.000</div>
+                        </div>
+                    </div>
+
+                    <div class="presentation-select-group">
+                        <label for="presentacion-6">Selecciona la presentación:</label>
+                        <select class="presentation-select" id="presentacion-6" data-product-id="6">
+                            <option value="18000,20000,250ml" selected>250ml - $18.000</option>
+                            <option value="32000,36000,500ml">500ml - $32.000</option>
+                        </select>
+                    </div>
+
+                    <div class="qty-control-card" data-product-id="6">
+                        <button class="qty-btn-card decrease" data-product-id="6">-</button>
+                        <span class="qty-display-card" id="qty-6">1</span>
+                        <button class="qty-btn-card increase" data-product-id="6">+</button>
+                    </div>
+
+                    <button class="btn-agregar add-to-cart" data-product-id="6">Agregar al carrito <i class="fas fa-cart-plus"></i></button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <div id="cart-modal" class="cart-modal">
+        <div class="cart-header">
+            <h2><i class="fas fa-shopping-basket"></i> Mi Carrito</h2>
+            <button class="close-cart" id="closeCart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-body">
+            <ul id="cart-items">
+                </ul>
+            <div id="cart-empty" class="cart-empty" style="display: none;">
+                <i class="fas fa-box-open"></i>
+                <p>Tu carrito está vacío. ¡Añade cremas!</p>
+            </div>
+        </div>
+        <div class="cart-summary">
+            <button id="clearCart" class="btn-clear-cart"><i class="fas fa-trash-alt"></i> Vaciar Carrito</button>
+            <div class="cart-summary-row total">
+                <span>Total Estimado:</span>
+                <span id="cart-total">$0</span>
+            </div>
+            <button id="checkout" class="btn-checkout">
+                <i class="fab fa-whatsapp"></i> Enviar Pedido por WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 class="logo">🌸 Orgánicos al Natural</h3>
+                <p>Comprometidos con tu bienestar y el medio ambiente.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <a href="/html/index.html">Inicio</a>
+                <a href="/html/brillaseos-fresh.html">Productos de Aseo</a>
+                <a href="/html/organicos.html">Orgánicos</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p>Escríbenos:</p>
+                <p><a href="https://wa.me/573118345782" target="_blank">WhatsApp: +57 311 834 5782</a></p>
+                <p>Síguenos en redes sociales.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Orgánicos al Natural. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/573118345782" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init();</script>
+
+    <script>
+        const cart = JSON.parse(localStorage.getItem('organicosCart') || '[]');
+        const cartCount = document.getElementById('cartCount');
+        const cartModal = document.getElementById('cart-modal');
+        const cartOverlay = document.getElementById('cartOverlay');
+        const openCartButton = document.getElementById('openCart');
+        const closeCartButton = document.getElementById('closeCart');
+        const clearCartButton = document.getElementById('clearCart');
+        const productList = document.getElementById('product-list');
+        const cartItemsList = document.getElementById('cart-items');
+        const cartTotalDisplay = document.getElementById('cart-total');
+        const cartEmptyMessage = document.getElementById('cart-empty');
+        const checkoutButton = document.getElementById('checkout');
+        const toast = document.getElementById('toast');
+        const phoneNumber = '573118345782';
+        
+        // Estado inicial de las cantidades para cada tarjeta de producto
+        const initialQuantities = {};
+        for (let i = 1; i <= 6; i++) {
+            initialQuantities[i] = 1;
+        }
+
+        function saveCart() {
+            localStorage.setItem('organicosCart', JSON.stringify(cart));
+        }
+
+        function formatPrice(price) {
+            return `$${price.toLocaleString('es-CO')}`;
+        }
+
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // ----------------------------------------------------------------------
+        // Lógica de Presentaciones y Precios en la Tarjeta
+        // ----------------------------------------------------------------------
+        function updateCardPrices(selectElement) {
+            const productId = selectElement.getAttribute('data-product-id');
+            const [price, originalPrice] = selectElement.value.split(',').map(s => s.trim());
+            
+            document.getElementById(`price-${productId}`).textContent = formatPrice(parseInt(price));
+            document.getElementById(`original-price-${productId}`).textContent = formatPrice(parseInt(originalPrice));
+        }
+
+        document.querySelectorAll('.presentation-select').forEach(select => {
+            // Inicializar precios al cargar la página
+            updateCardPrices(select); 
+            // Añadir listener para cambiar precios al seleccionar
+            select.addEventListener('change', (event) => updateCardPrices(event.target));
+        });
+
+
+        // ----------------------------------------------------------------------
+        // Lógica de Cantidad en la Tarjeta
+        // ----------------------------------------------------------------------
+        function updateCardQuantity(productId, operation) {
+            let currentQty = initialQuantities[productId];
+
+            if (operation === 'increase') {
+                currentQty += 1;
+            } else if (operation === 'decrease' && currentQty > 1) {
+                currentQty -= 1;
+            } else if (operation === 'decrease' && currentQty === 1) {
+                // No permitir bajar de 1
+                return; 
+            }
+            
+            initialQuantities[productId] = currentQty;
+            document.getElementById(`qty-${productId}`).textContent = currentQty;
+        }
+
+        document.querySelectorAll('.qty-control-card .qty-btn-card').forEach(button => {
+            button.addEventListener('click', (event) => {
+                const productId = event.target.getAttribute('data-product-id');
+                const operation = event.target.classList.contains('increase') ? 'increase' : 'decrease';
+                updateCardQuantity(productId, operation);
+            });
+        });
+
+
+        // ----------------------------------------------------------------------
+        // Lógica del Carrito (Modal)
+        // ----------------------------------------------------------------------
+        
+        function updateCart() {
+            cartItemsList.innerHTML = '';
+            let total = 0;
+            let totalQuantity = 0;
+
+            if (cart.length === 0) {
+                cartEmptyMessage.style.display = 'block';
+                cartTotalDisplay.textContent = formatPrice(0);
+                cartCount.textContent = 0;
+                clearCartButton.style.display = 'none';
+                return;
+            }
+
+            cartEmptyMessage.style.display = 'none';
+            clearCartButton.style.display = 'block';
+
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                totalQuantity += item.quantity;
+                
+                const listItem = document.createElement('li');
+                listItem.className = 'cart-item';
+                
+                // Concatenamos nombre y presentación en el carrito
+                const itemNameWithPresentation = `${item.name} (${item.presentation})`;
+
+                listItem.innerHTML = `
+                    <img src="${item.img}" alt="${item.name}" class="cart-item-img">
+                    <div class="cart-item-info">
+                        <h4>${itemNameWithPresentation}</h4>
+                        <div class="cart-item-precio">${formatPrice(item.price)} c/u</div>
+                        <div class="cart-item-controls">
+                            <button class="qty-btn decrease-qty" data-index="${index}">-</button>
+                            <span class="qty-display">${item.quantity}</span>
+                            <button class="qty-btn increase-qty" data-index="${index}">+</button>
+                        </div>
+                    </div>
+                    <div class="cart-item-subtotal">${formatPrice(itemTotal)}</div>
+                    <button class="remove-item" data-index="${index}"><i class="fas fa-times"></i></button>
+                `;
+                cartItemsList.appendChild(listItem);
+            });
+
+            cartTotalDisplay.textContent = formatPrice(total);
+            cartCount.textContent = totalQuantity;
+
+            // *IMPORTANTE: Adjuntar los event listeners después de renderizar el HTML*
+            attachCartItemListeners();
+            saveCart();
+        }
+
+        function attachCartItemListeners() {
+            // Re-attach event listeners for dynamic buttons
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.removeEventListener('click', removeItem); // Prevenir duplicados
+                button.addEventListener('click', removeItem);
+            });
+            document.querySelectorAll('.increase-qty, .decrease-qty').forEach(button => {
+                button.removeEventListener('click', changeQuantity); // Prevenir duplicados
+                button.addEventListener('click', changeQuantity);
+            });
+        }
+
+
+        function addToCart(event) {
+            const button = event.target.closest('.add-to-cart');
+            if (!button) return;
+
+            const card = button.closest('.product-card');
+            const productId = button.getAttribute('data-product-id');
+            const productName = card.getAttribute('data-name');
+            const productImg = card.getAttribute('data-img');
+            
+            // Obtener datos del selector
+            const selectElement = document.getElementById(`presentacion-${productId}`);
+            const [priceString, , presentation] = selectElement.value.split(',').map(s => s.trim());
+            const productPrice = parseInt(priceString);
+            
+            // Obtener cantidad de la tarjeta
+            const quantity = initialQuantities[productId];
+
+            // Identificador único para el producto CON su presentación
+            const uniqueId = `${productName}-${presentation}`;
+
+            const existingItemIndex = cart.findIndex(item => item.uniqueId === uniqueId);
+
+            if (existingItemIndex !== -1) {
+                cart[existingItemIndex].quantity += quantity;
+            } else {
+                cart.push({
+                    uniqueId: uniqueId,
+                    name: productName,
+                    price: productPrice,
+                    quantity: quantity,
+                    img: productImg,
+                    presentation: presentation 
+                });
+            }
+
+            updateCart();
+            // Resetear cantidad a 1 después de agregar al carrito
+            initialQuantities[productId] = 1; 
+            document.getElementById(`qty-${productId}`).textContent = 1;
+
+            showToast(`¡${productName} (${presentation}) agregado al carrito!`);
+        }
+        
+        function changeQuantity(event) {
+            const button = event.target.closest('.qty-btn');
+            if (!button) return;
+            
+            const index = parseInt(button.getAttribute('data-index'));
+            const item = cart[index];
+            let itemRemoved = false;
+
+            if (button.classList.contains('increase-qty')) {
+                item.quantity += 1;
+            } else if (button.classList.contains('decrease-qty')) {
+                item.quantity -= 1;
+                if (item.quantity <= 0) {
+                    const itemName = item.name;
+                    cart.splice(index, 1);
+                    itemRemoved = true;
+                    showToast(`"${itemName} (${item.presentation})" eliminado del carrito.`);
+                }
+            }
+            
+            updateCart();
+            if (!itemRemoved) {
+                 showToast(`Cantidad de "${item.name} (${item.presentation})" actualizada a ${item.quantity}.`);
+            }
+        }
+
+        function removeItem(event) {
+            const index = parseInt(event.target.closest('.remove-item').getAttribute('data-index'));
+            const item = cart[index];
+            const itemName = item.name;
+            const itemPresentation = item.presentation;
+            cart.splice(index, 1);
+            updateCart();
+            showToast(`"${itemName} (${itemPresentation})" eliminado del carrito.`);
+        }
+
+        function createWhatsAppLink() {
+            if (cart.length === 0) {
+                alert('El carrito está vacío. Agrega productos antes de enviar el pedido.');
+                return;
+            }
+
+            let message = '¡Hola! Me gustaría hacer el siguiente pedido de *Cremas Corporales Orgánicas*:\n\n';
+            let total = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                message += `• ${item.name} (${item.presentation}, ${item.quantity} und) - ${formatPrice(itemTotal)}\n`;
+            });
+
+            message += `\n*TOTAL: ${formatPrice(total)}*\n\n`;
+            message += 'Por favor, confírmenme disponibilidad y proceso de pago.';
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            
+            window.open(whatsappURL, '_blank');
+            
+            // Vaciar carrito después de enviar
+            cart.length = 0;
+            updateCart();
+            closeCart();
+            showToast('Pedido enviado a WhatsApp. Carrito vaciado.');
+        }
+
+        function openCart() {
+            cartModal.classList.add('active');
+            cartOverlay.classList.add('active');
+        }
+
+        function closeCart() {
+            cartModal.classList.remove('active');
+            cartOverlay.classList.remove('active');
+        }
+
+        function clearCart() {
+            if (confirm('¿Estás seguro de que deseas vaciar el carrito?')) {
+                cart.length = 0;
+                updateCart();
+                showToast('Carrito vaciado completamente.');
+            }
+        }
+
+        // Event Listeners Fijos
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', addToCart);
+        });
+        openCartButton.addEventListener('click', openCart);
+        closeCartButton.addEventListener('click', closeCart);
+        cartOverlay.addEventListener('click', closeCart);
+        checkoutButton.addEventListener('click', createWhatsAppLink);
+        clearCartButton.addEventListener('click', clearCart);
+        
+        // Inicialización
+        updateCart();
+    </script>
+
+</body>
+</html>
