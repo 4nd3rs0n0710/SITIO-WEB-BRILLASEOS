@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suavizantes | Brillaseos Fresh</title>
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/2909/2909763.png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fafafa;
+            color: #333;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background-color: #1B5E20;
+            color: white;
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        nav a {
+            color: #fff;
+            font-weight: 500;
+            transition: .3s;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: #FFC107;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, #8E24AA, #BA68C8);
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 3px 8px rgba(0,0,0,0.4);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* PRODUCTOS */
+        .productos-section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #1B5E20;
+            margin-bottom: 3rem;
+        }
+
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .producto-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: .3s;
+            text-align: center;
+        }
+
+        .producto-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .producto-img {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 1.5rem;
+            background: #F3E5F5;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .producto-card h3 {
+            color: #8E24AA;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .producto-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .precio {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #8E24AA;
+            margin-bottom: 1rem;
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .btn-whatsapp:hover {
+            background: #1fb855;
+            transform: scale(1.05);
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            background: #1B5E20;
+            color: white;
+            margin-top: 4rem;
+        }
+
+        .footer a {
+            color: #FFC107;
+            text-decoration: none;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #25D366;
+            color: white;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            font-size: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            transition: .3s;
+            box-shadow: 0 4px 12px rgba(37,211,102,0.5);
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.12);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .navbar .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container">
+            <div class="logo">🧼 Brillaseos Fresh</div>
+            <nav>
+                <ul>
+                    <li><a href="../../html/index.html">Inicio</a></li>
+                    <li><a href="../../html/brillaseos-fresh.html">Productos de Aseo</a></li>
+                    <li><a href="../../html/organicos.html">Orgánicos</a></li>
+                    <li><a href="../../html/contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1 data-aos="fade-up">🧴 Suavizantes de Telas</h1>
+        <p data-aos="fade-up" data-aos-delay="100">Suavidad extrema y aromas deliciosos que perduran. Cuida tus telas y envuelve tu ropa en fragancias irresistibles.</p>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section class="productos-section">
+        <h2 class="section-title" data-aos="fade-up">Nuestros Productos</h2>
+
+        <div class="productos-grid">
+
+            <!-- Producto 1 -->
+            <div class="producto-card" data-aos="zoom-in">
+                <div class="producto-img">💜</div>
+                <h3>Suavizante Lavanda Dreams</h3>
+                <p>Suavidad sedosa con aroma relajante a lavanda. Reduce la estática y facilita el planchado. Duración de fragancia hasta 12 semanas.</p>
+                <div class="precio">Desde $8.500</div>
+                <a href="https://wa.me/573118345782?text=Hola,%20quiero%20más%20información%20sobre%20Suavizante%20Lavanda%20Dreams" class="btn-whatsapp" target="_blank">
+                    💬 Consultar precio
+                </a>
+            </div>
+
+            <!-- Producto 2 -->
+            <div class="producto-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="producto-img">🌸</div>
+                <h3>Suavizante Floral Paradise</h3>
+                <p>Mezcla de flores frescas que envuelve tu ropa en un jardín aromático. Fórmula concentrada que rinde más.</p>
+                <div class="precio">Desde $9.000</div>
+                <a href="https://wa.me/573118345782?text=Hola,%20quiero%20más%20información%20sobre%20Suavizante%20Floral%20Paradise" class="btn-whatsapp" target="_blank">
+                    💬 Consultar precio
+                </a>
+            </div>
+
+            <!-- Producto 3 -->
+            <div class="producto-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="producto-img">🍼</div>
+                <h3>Suavizante Baby Care</h3>
+                <p>Especial para ropa de bebé. Hipoalergénico, dermatológicamente probado. Aroma suave que cuida la piel sensible.</p>
+                <div class="precio">Desde $10.000</div>
+                <a href="https://wa.me/573118345782?text=Hola,%20quiero%20más%20información%20sobre%20Suavizante%20Baby%20Care" class="btn-whatsapp" target="_blank">
+                    💬 Consultar precio
+                </a>
+            </div>
+
+            <!-- Producto 4 -->
+            <div class="producto-card" data-aos="zoom-in" data-aos-delay="300">
+                <div class="producto-img">🌊</div>
+                <h3>Suavizante Ocean Breeze</h3>
+                <p>Frescura marina que perdura. Ideal para toallas y ropa deportiva. Elimina olores y deja sensación de limpieza.</p>
+                <div class="precio">Desde $8.800</div>
+                <a href="https://wa.me/573118345782?text=Hola,%20quiero%20más%20información%20sobre%20Suavizante%20Ocean%20Breeze" class="btn-whatsapp" target="_blank">
+                    💬 Consultar precio
+                </a>
+            </div>
+
+            <!-- Producto 5 -->
+            <div class="producto-card" data-aos="zoom-in" data-aos-delay="400">
+                <div class="producto-img">🌿</div>
+                <h3>Suavizante Eco Natural</h3>
+                <p>Biodegradable con ingredientes naturales. Suavidad sin químicos agresivos. Protege el medio ambiente y tu ropa.</p>
+                <div class="precio">Desde $11.500</div>
+                <a href="https://wa.me/573118345782?text=Hola,%20quiero%20más%20información%20sobre%20Suavizante%20Eco%20Natural" class="btn-whatsapp" target="_blank">
+                    💬 Consultar precio
+                </a>
+            </div>
+
+            <!-- Producto 6 -->
+            <div class="producto-card" data-aos="zoom-in" data-aos-delay="500">
+                <div class="producto-img">✨</div>
+                <h3>Suavizante Premium Gold</h3>
+                <p>Máxima concentración y lujo en cada gota. Aroma sofisticado que convierte tu ropa en una experiencia sensorial.</p>
+                <div class="precio">Desde $13.000</div>
+                <a href="https://wa.me/573118345782?text=Hola,%20quiero%20más%20información%20sobre%20Suavizante%20Premium%20Gold" class="btn-whatsapp" target="_blank">
+                    💬 Consultar precio
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2025 Brillaseos Fresh. Todos los derechos reservados.</p>
+        <p>💬 ¿Dudas? <a href="https://wa.me/573118345782" target="_blank">Contáctanos por WhatsApp</a></p>
+    </footer>
+
+    <a href="https://wa.me/573118345782" class="whatsapp-float" target="_blank">💬</a>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init();</script>
+
+</body>
+
+</html>
